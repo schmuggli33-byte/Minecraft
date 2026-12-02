@@ -12357,7 +12357,8 @@ function startGate() {
     document.body.appendChild(g);
     const $g = id => g.querySelector('#' + id);
     $g('sgName').value = localStorage.getItem('vc_name') || '';
-    $g('sgSrv').value = localStorage.getItem('vc_srv') || defSrv;
+    $g('sgSrv').value = location.protocol === 'file:' ? (localStorage.getItem('vc_srv') || defSrv) : defSrv;
+    if (location.protocol !== 'file:') localStorage.setItem('vc_srv', defSrv);
     $g('sgSrvRow').style.display = 'block';
     const err = t => { $g('sgErr').textContent = t; };
     const getName = () => {
