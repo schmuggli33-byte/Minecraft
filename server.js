@@ -25,12 +25,9 @@ function save() {
 const clients = new Set(); let nextId = 1;
 const joined = () => [...clients].filter(c => c.id);
 const server = http.createServer((req, res) => {
-  if (req.url === '/' || req.url.startsWith('/?')) {
-    fs.readFile(HTML, (err, data) => {
-      if (err) { res.writeHead(500); res.end('HTML not found: ' + HTML); return; }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-      res.end(data);
-    });
+  if (req.url === '/' || req.url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('VoxelCraft multiplayer server is running');
   } else { res.writeHead(404); res.end('Not found'); }
 });
 function frame(obj) {
